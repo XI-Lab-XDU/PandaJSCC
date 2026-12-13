@@ -33,6 +33,7 @@ At a fixed transmission budget, an informative token may still be difficult to r
   <img src="assets/system.png" width="96%" alt="Overall PANDA-JSCC architecture">
   <br>
   <sub><b>Figure 2.</b> Paper architecture diagram. Consult the implementation notes below for the switches enabled in each saved run.</sub>
+  <br>
 </div>
 
 | Path | Purpose |
