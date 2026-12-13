@@ -32,7 +32,7 @@ At a fixed transmission budget, an informative token may still be difficult to r
 <div align="center">
   <img src="assets/system.png" width="96%" alt="Overall PANDA-JSCC architecture">
   <br>
-  <sub><b>Figure 2.</b> Paper architecture diagram. Consult the implementation notes below for the switches enabled in each saved run.</sub>
+  <sub><b>Figure 2.</b> Overall PANDA-JSCC architecture.</sub>
 </div>
 
 | Path | Purpose |
@@ -79,7 +79,7 @@ The training loader reads `.png`, `.jpg`, and `.jpeg` images directly in these f
 
 ### 3. Train
 
-Run commands from this directory. The archived entry point permits GPU IDs **2 or 3**; examples below use physical GPU 3. Training must start from the pretrained **non-channel initialization**. 
+The archived entry point permits GPU IDs **2 or 3**; examples below use physical GPU 3. Training must start from the pretrained **non-channel initialization**. 
 
 ```bash
 CUDA_VISIBLE_DEVICES=3 python my_train.py \
@@ -95,8 +95,6 @@ Stage 1 freezes the source-coding/hyperprior backbone and trains the JSCC/priori
 
 ### 4. Evaluate a trained checkpoint
 
-For the model used in the original iter16 rate-index and utility-map visualizations:
-
 ```bash
 CUDA_VISIBLE_DEVICES=3 python my_train.py \
   --phase test --gpu-id 3 \
@@ -107,7 +105,7 @@ CUDA_VISIBLE_DEVICES=3 python my_train.py \
 ```
 
 `--paper-artifacts` runs the requested SNR list and writes `metrics_summary.json/csv`. Without it, `--phase test` evaluates the single `--given-snr` condition (default 10 dB).
-For Rayleigh testing, use the Rayleigh-trained checkpoint from the table below and add `--channel-type rayleigh`. 
+For Rayleigh testing, use the Rayleigh-trained checkpoint and add `--channel-type rayleigh`. 
 
 ### 5. Grid evidence
 
@@ -134,8 +132,6 @@ python plot_rate_index_hist.py \
   --data-file rate_index_histogram_data.json \
   --output-dir outputs/rate_index
 ```
-
-With this JSON cache present, inference is skipped. The top panel fixes CBR at 0.0625 and scans SNR `[1,4,7,10,13]`; the bottom panel fixes SNR at 10 dB and scans the five CBRs. 
 
 ### Utility and allocation maps (paper Figure 5)
 
