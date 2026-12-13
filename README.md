@@ -19,7 +19,7 @@ Adaptive deep joint source-channel coding is promising for wireless image transm
 At a fixed transmission budget, an informative token may still be difficult to recover in a noisy channel. PANDA-JSCC estimates transmission utility and distributes a discrete number of channel dimensions among tokens. SNR conditions reliability-aware priority and JSCC representations, whereas CBR specifies the nominal available budget.
 
 <div align="center">
-  <img src="assets/motivation.png" width="60%" alt="Comparison of generic condition control and priority-guided communication representation construction">
+  <img src="assets/motivation.png" width="50%" alt="Comparison of generic condition control and priority-guided communication representation construction">
   <br>
   <sub><b>Figure 1.</b> Motivation for separating priority estimation from budgeted allocation.</sub>
 </div>
